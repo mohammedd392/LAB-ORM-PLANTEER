@@ -4,32 +4,37 @@
 
 {% block content %}
 
-<!-- Plant Tags Styling -->
+<!-- Plant Tags & Countries Styling -->
 
 <style>
-    .plant-tags-field {
+    .plant-tags-field,
+    .plant-countries-field {
         margin-top: 10px;
         margin-bottom: 25px;
     }
 
-    .plant-tags-field > label {
+    .plant-tags-field > label,
+    .plant-countries-field > label {
         display: block;
         margin-bottom: 12px;
     }
 
-    .plant-tags-description {
+    .plant-tags-description,
+    .plant-countries-description {
         color: #777;
         font-size: 14px;
         margin-bottom: 15px;
     }
 
-    .tags-options {
+    .tags-options,
+    .countries-options {
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
     }
 
-    .tag-option {
+    .tag-option,
+    .country-option {
         display: inline-flex;
         align-items: center;
         gap: 9px;
@@ -44,18 +49,21 @@
         transition: all 0.3s ease;
     }
 
-    .tag-option:hover {
+    .tag-option:hover,
+    .country-option:hover {
         background-color: #d4eadd;
         border-color: #214d38;
     }
 
-    .tag-option:has(input:checked) {
+    .tag-option:has(input:checked),
+    .country-option:has(input:checked) {
         background-color: #214d38;
         color: white;
         border-color: #214d38;
     }
 
-    .tag-option input[type="checkbox"] {
+    .tag-option input[type="checkbox"],
+    .country-option input[type="checkbox"] {
         width: 16px;
         height: 16px;
         margin: 0;
@@ -63,11 +71,20 @@
         cursor: pointer;
     }
 
-    .tag-option:has(input:checked) input[type="checkbox"] {
+    .tag-option:has(input:checked) input[type="checkbox"],
+    .country-option:has(input:checked) input[type="checkbox"] {
         accent-color: #ffffff;
     }
 
-    .no-tags-message {
+    .country-flag {
+        width: 22px;
+        height: 16px;
+        object-fit: cover;
+        border-radius: 3px;
+    }
+
+    .no-tags-message,
+    .no-countries-message {
         font-size: 14px;
         color: #777;
     }
@@ -225,6 +242,55 @@
 
                     <p class="no-tags-message">
                         No tags available yet.
+                    </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- Many-to-Many: Native Countries -->
+
+        <div class="plant-countries-field">
+
+            <label>
+                <i class="bi bi-globe-americas"></i>
+                Native Countries
+            </label>
+
+            <p class="plant-countries-description">
+                Select one or more countries associated with this plant.
+            </p>
+
+            <div class="countries-options">
+
+                {% for country in countries %}
+
+                    <label class="country-option">
+
+                        <input type="checkbox"
+                               name="countries"
+                               value="{{ country.id }}"
+                               {% if country.id in selected_country_ids %}
+                                   checked
+                               {% endif %}>
+
+                        {% if country.flag %}
+                            <img src="{{ country.flag.url }}"
+                                 alt="{{ country.name }} flag"
+                                 class="country-flag">
+                        {% endif %}
+
+                        <span>{{ country.name }}</span>
+
+                    </label>
+
+                {% empty %}
+
+                    <p class="no-countries-message">
+                        No countries available yet.
                     </p>
 
                 {% endfor %}

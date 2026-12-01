@@ -49,7 +49,10 @@ def all_plants(request):
 def add_plant(request):
 
     tags = Tag.objects.all().order_by('name')
+    countries = Country.objects.all().order_by('name')
+
     selected_tag_ids = []
+    selected_country_ids = []
 
     if request.method == 'POST':
 
@@ -67,7 +70,20 @@ def add_plant(request):
             if tag_id.isdigit()
         ]
 
-        if name and about and used_for and image and category in Plant.Category.values:
+        # Get selected countries
+        selected_country_ids = [
+            int(country_id)
+            for country_id in request.POST.getlist('countries')
+            if country_id.isdigit()
+        ]
+
+        if (
+            name
+            and about
+            and used_for
+            and image
+            and category in Plant.Category.values
+        ):
 
             new_plant = Plant(
                 name=name,
@@ -80,9 +96,14 @@ def add_plant(request):
 
             new_plant.save()
 
-            # Save Many-to-Many relationship
+            # Save tags
             new_plant.tags.set(
                 Tag.objects.filter(id__in=selected_tag_ids)
+            )
+
+            # Save countries
+            new_plant.countries.set(
+                Country.objects.filter(id__in=selected_country_ids)
             )
 
             return redirect('all_plants')
@@ -90,7 +111,9 @@ def add_plant(request):
     return render(request, 'plants/add_plant.html', {
         'categories': Plant.Category.choices,
         'tags': tags,
-        'selected_tag_ids': selected_tag_ids
+        'countries': countries,
+        'selected_tag_ids': selected_tag_ids,
+        'selected_country_ids': selected_country_ids
     })
 
 
@@ -118,9 +141,14 @@ def update_plant(request, plant_id):
     plant = get_object_or_404(Plant, id=plant_id)
 
     tags = Tag.objects.all().order_by('name')
+    countries = Country.objects.all().order_by('name')
 
     selected_tag_ids = list(
         plant.tags.values_list('id', flat=True)
+    )
+
+    selected_country_ids = list(
+        plant.countries.values_list('id', flat=True)
     )
 
     if request.method == 'POST':
@@ -137,7 +165,19 @@ def update_plant(request, plant_id):
             if tag_id.isdigit()
         ]
 
-        if name and about and used_for and category in Plant.Category.values:
+        # Get selected countries
+        selected_country_ids = [
+            int(country_id)
+            for country_id in request.POST.getlist('countries')
+            if country_id.isdigit()
+        ]
+
+        if (
+            name
+            and about
+            and used_for
+            and category in Plant.Category.values
+        ):
 
             plant.name = name
             plant.about = about
@@ -155,9 +195,14 @@ def update_plant(request, plant_id):
 
             plant.save()
 
-            # Update Many-to-Many relationship
+            # Update tags
             plant.tags.set(
                 Tag.objects.filter(id__in=selected_tag_ids)
+            )
+
+            # Update countries
+            plant.countries.set(
+                Country.objects.filter(id__in=selected_country_ids)
             )
 
             return redirect(
@@ -169,7 +214,9 @@ def update_plant(request, plant_id):
         'plant': plant,
         'categories': Plant.Category.choices,
         'tags': tags,
-        'selected_tag_ids': selected_tag_ids
+        'countries': countries,
+        'selected_tag_ids': selected_tag_ids,
+        'selected_country_ids': selected_country_ids
     })
 
 
@@ -236,6 +283,7 @@ def add_comment(request, plant_id):
         'plant_detail',
         plant_id=plant.id
     )
+
 
 # Plants by Country
 def country_plants(request, country_id):
