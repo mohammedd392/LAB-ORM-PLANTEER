@@ -1,0 +1,127 @@
+<!-- Reusable Plant Card -->
+
+<a href="{% url 'plant_detail' plant.id %}"
+   class="plant-card">
+
+    <!-- Plant Image -->
+
+    <div class="plant-image">
+
+        {% if plant.image %}
+
+            <img src="{{ plant.image.url }}"
+                 alt="{{ plant.name }}">
+
+        {% endif %}
+
+        <!-- Edible Badge -->
+
+        {% if plant.is_edible %}
+
+            <span class="edible-badge">
+                <i class="bi bi-check-circle"></i>
+                Edible
+            </span>
+
+        {% else %}
+
+            <span class="not-edible-badge">
+                Not Edible
+            </span>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Plant Content -->
+
+    <div class="plant-content">
+
+        <!-- Category -->
+
+        <span class="plant-category">
+            {{ plant.get_category_display }}
+        </span>
+
+
+        <!-- Plant Name -->
+
+        <h3>{{ plant.name }}</h3>
+
+
+        <!-- Plant Description -->
+
+        <p>
+            {{ plant.about|truncatewords:18 }}
+        </p>
+
+
+        <!-- Native Countries -->
+
+        <div class="card-countries">
+
+            {% for country in plant.countries.all %}
+
+                <span class="card-country-badge">
+
+                    {% if country.flag %}
+
+                        <img src="{{ country.flag.url }}"
+                             alt="Flag of {{ country.name }}">
+
+                    {% endif %}
+
+                    <span>{{ country.name }}</span>
+
+                </span>
+
+            {% empty %}
+
+                <span class="card-no-data">
+                    No native countries
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Plant Tags -->
+
+        <div class="card-tags">
+
+            {% for tag in plant.tags.all %}
+
+                <span class="card-tag-badge">
+
+                    <i class="bi bi-tag-fill"></i>
+
+                    {{ tag.name }}
+
+                </span>
+
+            {% empty %}
+
+                <span class="card-no-data">
+                    No tags available
+                </span>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- Explore Plant -->
+
+        <div class="plant-card-footer">
+
+            <span>Explore Plant</span>
+
+            <i class="bi bi-arrow-up-right"></i>
+
+        </div>
+
+    </div>
+
+</a>
