@@ -4,17 +4,92 @@
 
 {% block content %}
 
+<!-- Plant Tags Styling -->
+
+<style>
+    .plant-tags-field {
+        margin-top: 10px;
+        margin-bottom: 25px;
+    }
+
+    .plant-tags-field > label {
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    .plant-tags-description {
+        color: #777;
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .tags-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .tag-option {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 16px;
+        background-color: #e6f3e8;
+        color: #214d38;
+        border: 1px solid #bddcc5;
+        border-radius: 25px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .tag-option:hover {
+        background-color: #d4eadd;
+        border-color: #214d38;
+    }
+
+    .tag-option:has(input:checked) {
+        background-color: #214d38;
+        color: white;
+        border-color: #214d38;
+    }
+
+    .tag-option input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        accent-color: #214d38;
+        cursor: pointer;
+    }
+
+    .tag-option:has(input:checked) input[type="checkbox"] {
+        accent-color: #ffffff;
+    }
+
+    .no-tags-message {
+        font-size: 14px;
+        color: #777;
+    }
+</style>
+
+
 <section class="plant-form-section">
 
     <div class="form-heading">
 
-        <span class="section-label">GROW OUR COLLECTION</span>
+        <span class="section-label">
+            GROW OUR COLLECTION
+        </span>
 
         <h1>Add New Plant</h1>
 
-        <p>Share a new plant with the Planteer community.</p>
+        <p>
+            Share a new plant with the Planteer community.
+        </p>
 
     </div>
+
 
     <form method="POST"
           action="{% url 'add_plant' %}"
@@ -22,6 +97,7 @@
           class="plant-form">
 
         {% csrf_token %}
+
 
         <!-- Plant Name -->
 
@@ -57,6 +133,8 @@
                   required></textarea>
 
 
+        <!-- Category and Edible Status -->
+
         <div class="form-row">
 
             <!-- Category -->
@@ -65,9 +143,13 @@
 
                 <label for="category">Category</label>
 
-                <select id="category" name="category" required>
+                <select id="category"
+                        name="category"
+                        required>
 
-                    <option value="" disabled selected>
+                    <option value=""
+                            disabled
+                            selected>
                         Select Category
                     </option>
 
@@ -90,13 +172,62 @@
 
                 <label for="is_edible">Is Edible?</label>
 
-                <select id="is_edible" name="is_edible" required>
+                <select id="is_edible"
+                        name="is_edible"
+                        required>
 
-                    <option value="True">Yes</option>
+                    <option value="True">
+                        Yes
+                    </option>
 
-                    <option value="False" selected>No</option>
+                    <option value="False" selected>
+                        No
+                    </option>
 
                 </select>
+
+            </div>
+
+        </div>
+
+
+        <!-- Many-to-Many: Plant Tags -->
+
+        <div class="plant-tags-field">
+
+            <label>
+                <i class="bi bi-tags"></i>
+                Plant Tags
+            </label>
+
+            <p class="plant-tags-description">
+                Select one or more tags that describe this plant.
+            </p>
+
+            <div class="tags-options">
+
+                {% for tag in tags %}
+
+                    <label class="tag-option">
+
+                        <input type="checkbox"
+                               name="tags"
+                               value="{{ tag.id }}"
+                               {% if tag.id in selected_tag_ids %}
+                                   checked
+                               {% endif %}>
+
+                        <span>{{ tag.name }}</span>
+
+                    </label>
+
+                {% empty %}
+
+                    <p class="no-tags-message">
+                        No tags available yet.
+                    </p>
+
+                {% endfor %}
 
             </div>
 
@@ -118,13 +249,19 @@
 
         <div class="form-actions">
 
-            <a href="{% url 'all_plants' %}" class="cancel-btn">
+            <a href="{% url 'all_plants' %}"
+               class="cancel-btn">
+
                 Cancel
+
             </a>
 
-            <button type="submit" class="submit-btn">
+
+            <button type="submit"
+                    class="submit-btn">
 
                 <i class="bi bi-plus-lg"></i>
+
                 Add Plant
 
             </button>

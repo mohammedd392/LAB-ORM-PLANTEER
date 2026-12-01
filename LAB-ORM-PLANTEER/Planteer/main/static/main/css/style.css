@@ -1360,3 +1360,227 @@ a {
     }
 
 }
+.plant-tags {
+    margin-top: 20px;
+}
+
+.plant-tags h3 {
+    color: #2e7d32;
+    margin-bottom: 12px;
+}
+
+.tag {
+    display: inline-block;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 500;
+}
+/* ============================= */
+/*         PLANT TAGS            */
+/* ============================= */
+
+.plant-tags {
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.plant-tags h3 {
+    color: #214d38;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.tags-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background-color: #e6f3e8;
+    color: #214d38;
+    border: 1px solid #bddcc5;
+    padding: 8px 16px;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.tag-badge:hover {
+    background-color: #214d38;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.tag-badge i {
+    font-size: 13px;
+}
+
+.no-tags {
+    color: #888;
+    font-size: 14px;
+}
+
+
+/* ============================= */
+/*       NATIVE COUNTRIES        */
+/* ============================= */
+
+.native-countries {
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.native-countries h3 {
+    color: #214d38;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.countries-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.country-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 15px;
+    background-color: #e6f3e8;
+    border: 1px solid #bddcc5;
+    border-radius: 20px;
+    color: #214d38;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.country-badge img {
+    width: 30px;
+    height: 20px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.no-countries {
+    color: #888;
+    font-size: 14px;
+}
+/* Clickable Country Badges */
+
+a.country-badge {
+    text-decoration: none;
+    color: #214d38;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+a.country-badge:hover {
+    background-color: #214d38;
+    color: white;
+    transform: translateY(-3px);
+}
+
+a.country-badge:focus-visible {
+    outline: 2px solid #214d38;
+    outline-offset: 3px;
+}
+/* =============================== */
+/*      PLANT CARD COUNTRIES       */
+/* =============================== */
+
+.card-countries {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.card-country-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    background-color: #e6f3e8;
+    color: #214d38;
+
+    border: 1px solid #bddcc5;
+    border-radius: 20px;
+
+    padding: 5px 10px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.card-country-badge img {
+    width: 23px;
+    height: 16px;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+
+/* =============================== */
+/*         PLANT CARD TAGS         */
+/* =============================== */
+
+.card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+}
+
+.card-tag-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    background-color: #f0f5ef;
+    color: #52745e;
+
+    border: 1px solid #d9e8dc;
+    border-radius: 20px;
+
+    padding: 5px 10px;
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.card-tag-badge i {
+    font-size: 11px;
+}
+
+
+/* =============================== */
+/*         EMPTY DATA TEXT         */
+/* =============================== */
+
+.card-no-data {
+    font-size: 12px;
+    color: #999;
+}
+/* Plant Card Content Spacing */
+
+.plant-content .card-countries {
+    margin-top: 18px;
+    margin-bottom: 10px;
+}
+
+.plant-content .card-tags {
+    margin-top: 0;
+    margin-bottom: 18px;
+}

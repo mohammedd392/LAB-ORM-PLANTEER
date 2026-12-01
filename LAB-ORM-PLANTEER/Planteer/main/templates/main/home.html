@@ -56,6 +56,8 @@
 
 <section class="plants-section">
 
+    <!-- Section Heading -->
+
     <div class="section-heading">
 
         <div>
@@ -78,62 +80,19 @@
     </div>
 
 
+    <!-- Plants Grid Using Include -->
+
     <div class="plants-grid">
 
         {% for plant in plants %}
 
-            <a href="{% url 'plant_detail' plant.id %}"
-               class="plant-card">
+            <!-- Reusable Plant Card -->
 
-                <div class="plant-image">
-
-                    {% if plant.image %}
-
-                        <img src="{{ plant.image.url }}"
-                             alt="{{ plant.name }}">
-
-                    {% endif %}
-
-                    {% if plant.is_edible %}
-
-                        <span class="edible-badge">
-                            <i class="bi bi-check-circle"></i>
-                            Edible
-                        </span>
-
-                    {% else %}
-
-                        <span class="not-edible-badge">
-                            Not Edible
-                        </span>
-
-                    {% endif %}
-
-                </div>
-
-                <div class="plant-content">
-
-                    <span class="plant-category">
-                        {{ plant.get_category_display }}
-                    </span>
-
-                    <h3>{{ plant.name }}</h3>
-
-                    <p>{{ plant.about|truncatewords:18 }}</p>
-
-                    <div class="plant-card-footer">
-
-                        <span>Explore Plant</span>
-
-                        <i class="bi bi-arrow-up-right"></i>
-
-                    </div>
-
-                </div>
-
-            </a>
+            {% include 'plants/partials/plant_card.html' with plant=plant %}
 
         {% empty %}
+
+            <!-- No Plants Available -->
 
             <div class="empty-plants">
 
@@ -141,7 +100,9 @@
 
                 <h3>No Plants Yet</h3>
 
-                <p>Add your first plant to start exploring.</p>
+                <p>
+                    Add your first plant to start exploring.
+                </p>
 
                 <a href="{% url 'add_plant' %}">
                     + Add Plant

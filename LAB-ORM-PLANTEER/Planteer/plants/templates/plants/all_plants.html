@@ -11,16 +11,24 @@
     <div class="section-heading">
 
         <div>
-            <span class="section-label">EXPLORE OUR COLLECTION</span>
+
+            <span class="section-label">
+                EXPLORE OUR COLLECTION
+            </span>
 
             <h2>All Plants</h2>
 
-            <p>Discover different plants and their amazing benefits.</p>
+            <p>
+                Discover different plants and their amazing benefits.
+            </p>
+
         </div>
 
         <a href="{% url 'add_plant' %}" class="submit-btn">
+
             <i class="bi bi-plus-lg"></i>
             Add Plant
+
         </a>
 
     </div>
@@ -32,11 +40,13 @@
           action="{% url 'all_plants' %}"
           class="filter-form">
 
+        <!-- Category Filter -->
+
         <div class="filter-field">
 
-            <label>Category</label>
+            <label for="category">Category</label>
 
-            <select name="category">
+            <select id="category" name="category">
 
                 <option value="">All Categories</option>
 
@@ -44,7 +54,9 @@
 
                     <option value="{{ value }}"
                         {% if category == value %}selected{% endif %}>
+
                         {{ label }}
+
                     </option>
 
                 {% endfor %}
@@ -54,22 +66,28 @@
         </div>
 
 
+        <!-- Edible Filter -->
+
         <div class="filter-field">
 
-            <label>Is Edible?</label>
+            <label for="is_edible">Is Edible?</label>
 
-            <select name="is_edible">
+            <select id="is_edible" name="is_edible">
 
                 <option value="">All Plants</option>
 
                 <option value="True"
                     {% if is_edible == 'True' %}selected{% endif %}>
+
                     Edible
+
                 </option>
 
                 <option value="False"
                     {% if is_edible == 'False' %}selected{% endif %}>
+
                     Not Edible
+
                 </option>
 
             </select>
@@ -77,13 +95,48 @@
         </div>
 
 
+        <!-- Native Country Filter -->
+
+        <div class="filter-field">
+
+            <label for="country">Native Country</label>
+
+            <select id="country" name="country">
+
+                <option value="">All Countries</option>
+
+                {% for country_obj in countries %}
+
+                    <option value="{{ country_obj.id }}"
+                        {% if selected_country_id == country_obj.id|stringformat:"s" %}selected{% endif %}>
+
+                        {{ country_obj.name }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <!-- Filter Button -->
+
         <button type="submit" class="submit-btn">
+
             <i class="bi bi-funnel"></i>
             Filter
+
         </button>
 
+
+        <!-- Reset Button -->
+
         <a href="{% url 'all_plants' %}" class="cancel-btn">
+
             Reset
+
         </a>
 
     </form>
@@ -98,66 +151,17 @@
     </div>
 
 
-    <!-- Plants Cards -->
+    <!-- Plants Cards Using Include -->
 
     <div class="plants-grid">
 
         {% for plant in plants %}
 
-            <a href="{% url 'plant_detail' plant.id %}"
-               class="plant-card">
-
-                <div class="plant-image">
-
-                    {% if plant.image %}
-
-                        <img src="{{ plant.image.url }}"
-                             alt="{{ plant.name }}">
-
-                    {% endif %}
-
-
-                    {% if plant.is_edible %}
-
-                        <span class="edible-badge">
-                            <i class="bi bi-check-circle"></i>
-                            Edible
-                        </span>
-
-                    {% else %}
-
-                        <span class="not-edible-badge">
-                            Not Edible
-                        </span>
-
-                    {% endif %}
-
-                </div>
-
-
-                <div class="plant-content">
-
-                    <span class="plant-category">
-                        {{ plant.get_category_display }}
-                    </span>
-
-                    <h3>{{ plant.name }}</h3>
-
-                    <p>{{ plant.about|truncatewords:18 }}</p>
-
-                    <div class="plant-card-footer">
-
-                        <span>Explore Plant</span>
-
-                        <i class="bi bi-arrow-up-right"></i>
-
-                    </div>
-
-                </div>
-
-            </a>
+            {% include 'plants/partials/plant_card.html' with plant=plant %}
 
         {% empty %}
+
+            <!-- No Plants Found -->
 
             <div class="empty-plants">
 
@@ -165,10 +169,14 @@
 
                 <h3>No Plants Found</h3>
 
-                <p>Try selecting different filters.</p>
+                <p>
+                    Try selecting different filters.
+                </p>
 
                 <a href="{% url 'all_plants' %}">
+
                     Reset Filters
+
                 </a>
 
             </div>

@@ -1,0 +1,102 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Planteer | {{ country.name }}{% endblock %}
+
+{% block content %}
+
+<section class="plants-section">
+
+    <!-- Back Button -->
+
+    <a href="{% url 'all_plants' %}" class="back-link">
+        <i class="bi bi-arrow-left"></i>
+        Back to All Plants
+    </a>
+
+
+    <!-- Country Heading -->
+
+    <div class="section-heading">
+
+        <div>
+
+            <span class="section-label">
+                EXPLORE NATIVE PLANTS
+            </span>
+
+            <h2>
+                Plants Native to {{ country.name }}
+            </h2>
+
+            <p>
+                Discover plants that are native to {{ country.name }}.
+            </p>
+
+        </div>
+
+
+        <!-- Country Flag -->
+
+        {% if country.flag %}
+
+            <img src="{{ country.flag.url }}"
+                 alt="{{ country.name }} Flag"
+                 style="
+                    width: 85px;
+                    height: 55px;
+                    object-fit: cover;
+                    border-radius: 8px;
+                    border: 1px solid #bddcc5;
+                 ">
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Plants Count -->
+
+    <div class="plants-count">
+
+        {{ plants|length }} Plants Found
+
+    </div>
+
+
+    <!-- Plants Grid Using Include -->
+
+    <div class="plants-grid">
+
+        {% for plant in plants %}
+
+            <!-- Reusable Plant Card -->
+
+            {% include 'plants/partials/plant_card.html' with plant=plant %}
+
+        {% empty %}
+
+            <!-- No Plants Found -->
+
+            <div class="empty-plants">
+
+                <i class="bi bi-flower1"></i>
+
+                <h3>No Plants Found</h3>
+
+                <p>
+                    No plants are currently linked to this country.
+                </p>
+
+                <a href="{% url 'all_plants' %}">
+                    Back to All Plants
+                </a>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

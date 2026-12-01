@@ -17,4 +17,6 @@ urlpatterns = [
 
     path('<int:plant_id>/comment/', views.add_comment, name='add_comment'),
 
+    path("countries/<int:country_id>/",views.country_plants,name="country_plants"),
+
 ]
